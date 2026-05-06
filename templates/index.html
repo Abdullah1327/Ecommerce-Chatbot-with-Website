@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova — Premium Electronics Store</title>
+  <meta name="description" content="Discover the latest and greatest electronics at TechNova. Shop smartphones, laptops, audio, and more with fast shipping and easy returns." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="/" class="navbar-logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">TechNova</span>
+    </a>
+    <ul class="navbar-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/shop">Shop Now</a></li>
+      <li><a href="/categories">Categories</a></li>
+    </ul>
+    <a href="/shop" class="navbar-cta btn">Shop Now →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        New Arrivals 2026 — Now Available
+      </div>
+      <h1 class="hero-title">
+        Your Ultimate<br />
+        <span class="gradient-text">Tech Destination</span>
+      </h1>
+      <p class="hero-desc">
+        Discover cutting-edge electronics at unbeatable prices. From flagship smartphones to pro audio gear — everything you need, delivered fast.
+      </p>
+      <div class="hero-buttons">
+        <a href="/shop" class="btn btn-primary">🛒 Shop Now</a>
+        <a href="/categories" class="btn btn-outline">Browse Categories</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-value">10+</div>
+          <div class="hero-stat-label">Premium Products</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">5K+</div>
+          <div class="hero-stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="hero-stat-value">30</div>
+          <div class="hero-stat-label">Day Returns</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERKS STRIP -->
+  <div class="perks-strip">
+    <div class="perk-item">
+      <div class="perk-icon">🚚</div>
+      <div>
+        <div class="perk-title">Free Shipping</div>
+        <div class="perk-desc">On orders over $100</div>
+      </div>
+    </div>
+    <div class="perk-item">
+      <div class="perk-icon">🔄</div>
+      <div>
+        <div class="perk-title">30-Day Returns</div>
+        <div class="perk-desc">Hassle-free returns</div>
+      </div>
+    </div>
+    <div class="perk-item">
+      <div class="perk-icon">🛡️</div>
+      <div>
+        <div class="perk-title">1-Year Warranty</div>
+        <div class="perk-desc">All products covered</div>
+      </div>
+    </div>
+    <div class="perk-item">
+      <div class="perk-icon">💬</div>
+      <div>
+        <div class="perk-title">24/7 AI Support</div>
+        <div class="perk-desc">Chat anytime, instantly</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-tag">✨ Handpicked</div>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Our top-selling electronics, curated for quality and performance.</p>
+    </div>
+    <div class="featured-grid">
+      {% for product in featured %}
+      <div class="product-card">
+        <div class="product-card-image">
+          <img src="{{ url_for('static', filename='images/products/' + product.image) }}"
+               alt="{{ product.name }}"
+               onerror="this.style='display:none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;\'>📦</div>';" />
+        </div>
+        <div class="product-card-badge">{{ product.category }}</div>
+        <div class="product-card-body">
+          <div class="product-card-brand">{{ product.brand }}</div>
+          <div class="product-card-name">{{ product.name }}</div>
+          <div class="product-card-desc">{{ product.description }}</div>
+          <div class="product-card-footer">
+            <div class="product-card-price">${{ "%.2f"|format(product.price) }}</div>
+            <div class="product-card-stock">✓ In Stock</div>
+          </div>
+          <button class="product-card-btn" onclick="orderProduct('{{ product.name }}')">
+            🛒 Order via Chat
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <a href="/shop" class="btn btn-primary">View All Products →</a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES PREVIEW -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-header">
+      <div class="section-tag">📂 Explore</div>
+      <h2 class="section-title">Browse by Category</h2>
+      <p class="section-subtitle">Find exactly what you're looking for across our curated collections.</p>
+    </div>
+    <div class="categories-grid">
+      <a href="/categories" class="category-card">
+        <div class="category-icon">📱</div>
+        <div class="category-name">Smartphones</div>
+        <div class="category-count">Latest flagship phones</div>
+      </a>
+      <a href="/categories" class="category-card">
+        <div class="category-icon">💻</div>
+        <div class="category-name">Laptops</div>
+        <div class="category-count">Pro-grade computing</div>
+      </a>
+      <a href="/categories" class="category-card">
+        <div class="category-icon">🎧</div>
+        <div class="category-name">Audio</div>
+        <div class="category-count">Headphones & speakers</div>
+      </a>
+      <a href="/categories" class="category-card">
+        <div class="category-icon">⌚</div>
+        <div class="category-name">Smartwatches</div>
+        <div class="category-count">Wearable tech</div>
+      </a>
+      <a href="/categories" class="category-card">
+        <div class="category-icon">📟</div>
+        <div class="category-name">Tablets</div>
+        <div class="category-count">Portable powerhouses</div>
+      </a>
+      <a href="/categories" class="category-card">
+        <div class="category-icon">🖱️</div>
+        <div class="category-name">Accessories</div>
+        <div class="category-count">Peripherals & hubs</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="section" style="padding-top: 0;">
+    <div class="cta-banner">
+      <h2>Need Help Choosing? <span style="background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Ask TechBot!</span></h2>
+      <p>Our AI assistant can recommend products, answer your questions, and even place orders — all in real-time chat.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('chatbotToggle').click()">
+        💬 Chat with TechBot
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="navbar-logo" style="margin-bottom: 0.75rem; display: inline-flex;">
+          <div class="logo-icon">⚡</div>
+          <span class="logo-text">TechNova</span>
+        </a>
+        <p>Premium electronics for the modern world. Quality, innovation, and unbeatable prices.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/shop">Shop Now</a></li>
+          <li><a href="/categories">Categories</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:support@technova.com">support@technova.com</a></li>
+          <li><a href="#">+92 3236811723</a></li>
+          <li><a href="#">Mon–Saturday, 11am–11pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TechNova. All rights reserved.</span>
+      <span>Built with ❤️ for tech enthusiasts</span>
+    </div>
+  </footer>
+
+  <!-- CHATBOT WIDGET -->
+  <button class="chatbot-toggle" id="chatbotToggle" title="Chat with TechBot">
+    <span id="chatbotIcon">🤖</span>
+    <span class="badge"></span>
+  </button>
+
+  <div class="chatbot-panel" id="chatbotPanel">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar">🤖</div>
+      <div class="chatbot-header-info">
+        <h4>TechBot</h4>
+        <p>Online — here to help!</p>
+      </div>
+      <button class="chatbot-close" id="chatbotClose">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+    <div class="chatbot-quick-replies" id="quickReplies">
+      <button class="quick-reply-btn" onclick="sendQuickReply('What products do you have?')">📱 Products</button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('How do I place an order?')">🛒 Order</button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('Track my order')">📦 Track</button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('What is your return policy?')">🔄 Returns</button>
+      <button class="quick-reply-btn" onclick="sendQuickReply('What are the shipping options?')">🚚 Shipping</button>
+    </div>
+    <div class="chatbot-input-area">
+      <textarea class="chatbot-input" id="chatInput" placeholder="Ask me anything..." rows="1"></textarea>
+      <button class="chatbot-send" id="chatSend" title="Send">➤</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

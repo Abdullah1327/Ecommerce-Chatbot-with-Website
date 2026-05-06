@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Now — TechNova Electronics</title>
+    <meta name="description"
+        content="Browse our full range of premium electronics. Smartphones, laptops, audio, accessories and more at TechNova." />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="/" class="navbar-logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">TechNova</span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/shop" class="active">Shop Now</a></li>
+            <li><a href="/categories">Categories</a></li>
+        </ul>
+        <a href="/shop" class="navbar-cta btn">Shop Now →</a>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="page-hero-bg"></div>
+        <h1>Shop All Products</h1>
+        <p>{{ products|length }} premium electronics, ready to ship straight to your door.</p>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="section" style="padding-top: 2rem;">
+        <!-- Filter Bar -->
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            {% set categories = [] %}
+            {% for product in products %}
+            {% if product.category not in categories %}
+            {% set _ = categories.append(product.category) %}
+            <button class="filter-btn" data-filter="{{ product.category }}">{{ product.category }}</button>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            {% for product in products %}
+            <div class="product-card" data-category="{{ product.category }}">
+                <div class="product-card-image">
+                    <img src="{{ url_for('static', filename='images/products/' + product.image) }}"
+                        alt="{{ product.name }}"
+                        onerror="this.style='display:none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;font-size:4rem;\'>📦</div>';" />
+                </div>
+                <div class="product-card-badge">{{ product.category }}</div>
+                <div class="product-card-body">
+                    <div class="product-card-brand">{{ product.brand }}</div>
+                    <div class="product-card-name">{{ product.name }}</div>
+                    <div class="product-card-desc">{{ product.description }}</div>
+                    <div class="product-card-footer">
+                        <div class="product-card-price">${{ "%.2f"|format(product.price) }}</div>
+                        <div class="product-card-stock" data-stock="{{ product.stock }}">
+                                {% if product.stock > 10 %}✓ In Stock
+                                {% elif product.stock > 0 %}⚠ Low Stock ({{ product.stock }} left)
+                                {% else %}✗ Out of Stock{% endif %}
+                            </div>
+                    </div>
+                    <button class="product-card-btn" onclick="orderProduct('{{ product.name }}')" {% if product.stock==0
+                        %}disabled style="opacity:0.5;cursor:not-allowed;" {% endif %}>
+                        {% if product.stock > 0 %}🛒 Order via Chat{% else %}❌ Out of Stock{% endif %}
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Empty state (shown via JS if no filter results) -->
+        <div id="emptyState" style="display:none; text-align:center; padding: 4rem 0; color: var(--text-muted);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+            <p style="font-size: 1.1rem;">No products in this category.</p>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="section" style="padding-top: 0;">
+        <div class="cta-banner">
+            <h2>Not sure what to pick? <span
+                    style="background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Ask
+                    TechBot!</span></h2>
+            <p>Describe what you need and our AI assistant will recommend the perfect product for you.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('chatbotToggle').click()">
+                💬 Get a Recommendation
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="navbar-logo" style="margin-bottom: 0.75rem; display: inline-flex;">
+                    <div class="logo-icon">⚡</div>
+                    <span class="logo-text">TechNova</span>
+                </a>
+                <p>Premium electronics for the modern world. Quality, innovation, and unbeatable prices.</p>
+            </div>
+            <div>
+                <div class="footer-heading">Navigation</div>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/shop">Shop Now</a></li>
+                    <li><a href="/categories">Categories</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Support</div>
+                <ul class="footer-links">
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Contact</div>
+                <ul class="footer-links">
+                    <li><a href="mailto:support@technova.com">support@technova.com</a></li>
+                    <li><a href="#">+92 3236811723</a></li>
+                    <li><a href="#">Mon–Saturday, 11am–11pm</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 TechNova. All rights reserved.</span>
+            <span>Built with ❤️ for tech enthusiasts</span>
+        </div>
+    </footer>
+
+    <!-- CHATBOT WIDGET -->
+<button class="chatbot-toggle" id="chatbotToggle" title="Chat with TechBot">
+    <span id="chatbotIcon">🤖</span>
+    <span class="badge"></span>
+</button>
+
+    <div class="chatbot-panel" id="chatbotPanel">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">🤖</div>
+            <div class="chatbot-header-info">
+                <h4>TechBot</h4>
+                <p>Online — here to help!</p>
+            </div>
+            <button class="chatbot-close" id="chatbotClose">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-quick-replies" id="quickReplies">
+            <button class="quick-reply-btn" onclick="sendQuickReply('What products do you have?')">📱 Products</button>
+            <button class="quick-reply-btn" onclick="sendQuickReply('How do I place an order?')">🛒 Order</button>
+            <button class="quick-reply-btn" onclick="sendQuickReply('Track my order')">📦 Track</button>
+            <button class="quick-reply-btn" onclick="sendQuickReply('What is your return policy?')">🔄 Returns</button>
+            <button class="quick-reply-btn" onclick="sendQuickReply('What are the shipping options?')">🚚
+                Shipping</button>
+        </div>
+        <div class="chatbot-input-area">
+            <textarea class="chatbot-input" id="chatInput" placeholder="Ask me anything..." rows="1"></textarea>
+            <button class="chatbot-send" id="chatSend" title="Send">➤</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        const emptyState = document.getElementById('emptyState');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                let visible = 0;
+                productCards.forEach(card => {
+                    const show = filter === 'all' || card.dataset.category === filter;
+                    card.style.display = show ? 'flex' : 'none';
+                    if (show) visible++;
+                });
+                emptyState.style.display = visible === 0 ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
